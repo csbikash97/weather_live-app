@@ -1,64 +1,153 @@
-# Weather_App
-1.  Day 01 Progress Report:
-Date: 01/03/2026 
-In Time: 06:00 pm 
-Out Time:08:00 pm
-Name: Weather app
+🌦️ WeatherMyLive – Real-Time Weather Web App
 
-Progress Summery:
-Making UI only using index.css , style.css .
+🔗 Live Demo: https://weathermylive.netlify.app/
 
-Required Upgrades:
-Frontend Updated (system ready)
-Need Api integration with Ui using javascript .
+WeatherMyLive is a simple and responsive web application that allows users to check real-time weather conditions for any city worldwide. The application fetches live weather data from a weather API and displays information such as temperature, humidity, wind speed, and weather conditions in a clean and user-friendly interface.
 
-2.  Day 02 Progress Report:
-Date: 02/03/2026 
-In Time: 04:00 pm 
-Out Time:07:00 pm
-Name: Weather app
+This project demonstrates how to build a dynamic frontend application using HTML, CSS, and JavaScript with API integration. It is designed as a lightweight weather dashboard suitable for learning API handling and responsive UI design.
 
-Progress Summery:
-Data fatch from opensource api using javascrpt function
+🚀 Features
 
-3. Final Portfolio task - 
-Github Link - https://github.com/Suman123542/Weather_App
+🌍 Search weather by city name
 
-Live Project Link -https://suman123542.github.io/Weather_App/
+🌡️ Displays current temperature
 
-🌤️ Weather App (Weather API)
+💧 Shows humidity levels
 
-A modern, animated Weather Forecast Web Application built using HTML, CSS, and JavaScript, powered by a Weather API.
-The app displays current weather conditions along with a 5-day forecast, wrapped in a beautiful glassmorphism UI with light & dark mode support.
+🌬️ Displays wind speed
 
-✨ Features
+☁️ Shows weather condition
 
- 🌍 Search weather by city name
-🌡️ Displays current temperature, condition, humidity, and wind speed
-📅 5-Day weather forecast in responsive flex boxes
-🌗 Light & Dark mode toggle
-🎨 Advanced animated background (aurora & gradient effects)
-🧊 Glassmorphism UI design
-📱 Fully responsive (mobile friendly)
+📱 Responsive design for desktop and mobile
 
-🛠️ Technologies Used
-HTML5 – Structure
-CSS3 – Styling, animations, glassmorphism
-JavaScript (ES6) – API handling & DOM updates
-Weather API – Real-time weather data
+⚡ Fast API-based data fetching
 
+🎨 Clean and modern UI
 
-🌈 UI Highlights
- Smooth floating weather icons
- Animated gradient + aurora background
- Hover-animated forecast cards
- Clean typography and spacing
+🛠️ Tech Stack
 
-🔮 Future Enhancements
-📍 Auto-detect user location
-🌦️ Weather-based animations (rain, snow, thunder)
-📊 Hourly forecast
-💾 Save favorite cities
+Frontend
 
+HTML5
 
+CSS3
 
+JavaScript (Vanilla JS)
+
+API
+
+Weather API (for live weather data)
+
+Deployment
+
+Netlify
+
+Tools
+
+VS Code
+
+Git & GitHub
+
+📂 Project Structure
+WeatherMyLive/
+│
+├── index.html      # Main HTML structure
+├── style.css       # Website styling
+├── script.js       # Weather API logic
+├── assets/         # Icons or images
+└── README.md       # Project documentation
+⚙️ How It Works
+
+The user enters a city name in the search bar.
+
+The application sends a request to the weather API.
+
+The API returns real-time weather data.
+
+JavaScript processes the data.
+
+The UI updates dynamically with:
+
+Temperature
+
+Weather condition
+
+Humidity
+
+Wind speed
+
+📸 Screenshots
+
+(Add screenshots of your website here)
+
+Example:
+
+/screenshots/homepage.png
+/screenshots/weather-result.png
+💻 Installation & Setup
+
+If you want to run this project locally:
+
+# Clone the repository
+git clone https://github.com/yourusername/weathermylive.git
+
+# Go to the project folder
+cd weathermylive
+
+# Open in browser
+open index.html
+
+Or simply open index.html in your browser.
+
+🌐 Deployment
+
+This project is deployed using Netlify.
+
+Steps used for deployment:
+
+Push project to GitHub
+
+Connect GitHub repo to Netlify
+
+Deploy site automatically
+
+Live URL:
+https://weathermylive.netlify.app/
+
+📈 Future Improvements
+
+🌍 Auto detect user location
+
+📅 5-day weather forecast
+
+🌙 Dark / Light mode
+
+📊 Weather charts and graphs
+
+📱 PWA support
+
+🤝 Contributing
+
+Contributions are welcome!
+
+Fork the repository
+
+Create a new branch
+
+Make your changes
+
+Submit a pull request
+
+📜 License
+
+This project is open-source and available under the MIT License.
+
+👨‍💻 Author
+
+Bikash Chhatria
+
+GitHub: https://github.com/csbikash97
+
+Portfolio: Add your portfolio link
+
+Project: WeatherMyLive
