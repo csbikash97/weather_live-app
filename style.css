@@ -1,0 +1,519 @@
+
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif; /* Modern Font */
+}
+
+body {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+    position: relative;
+    /* More vibrant, modern gradient colors */
+    background: linear-gradient(45deg, #ff9a9e, #fad0c4, #fad0c4, #a18cd1, #fbc2eb);
+    background-size: 400% 400%;
+    animation: gradientShift 15s ease infinite;
+}
+
+/* --- Ambient Background Blobs --- */
+body::before,
+body::after {
+    content: "";
+    position: absolute;
+    width: 600px;
+    height: 600px;
+    border-radius: 50%;
+    z-index: -1;
+    filter: blur(80px);
+    opacity: 0.6;
+    pointer-events: none;
+}
+
+body::before {
+    top: -100px;
+    left: -100px;
+    background: #84fab0;
+    animation: blobFloat 8s ease-in-out infinite alternate;
+}
+
+body::after {
+    bottom: -100px;
+    right: -100px;
+    background: #8fd3f4;
+    animation: blobFloat 10s ease-in-out infinite alternate-reverse;
+}
+
+/* --- Main Card Styling --- */
+.card {
+    width: 450px;
+    padding: 40px 30px;
+    border-radius: 30px;
+    /* Premium Glassmorphism */
+    backdrop-filter: blur(25px);
+    -webkit-backdrop-filter: blur(25px);
+    background: rgba(255, 255, 255, 0.15);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    border-top: 1px solid rgba(255, 255, 255, 0.5);
+    border-left: 1px solid rgba(255, 255, 255, 0.5);
+    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+    transition: all 0.5s cubic-bezier(0.25, 0.8, 0.25, 1);
+    
+    /* Entry Animation */
+    opacity: 0;
+    transform: translateY(30px);
+    animation: fadeInUp 1s cubic-bezier(0.25, 0.8, 0.25, 1) forwards;
+}
+
+.card:hover {
+    transform: translateY(-5px) scale(1.01);
+    box-shadow: 0 35px 60px -15px rgba(0, 0, 0, 0.3);
+}
+
+/* --- Header & Inputs --- */
+.header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 25px;
+}
+
+.title {
+    font-size: 24px;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+}
+
+.mode-toggle {
+    border: none;
+    width: 45px;
+    height: 45px;
+    border-radius: 50%;
+    cursor: pointer;
+    font-size: 20px;
+    background: rgba(255, 255, 255, 0.4);
+    color: inherit;
+    transition: 0.3s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+}
+
+.mode-toggle:hover {
+    background: rgba(255, 255, 255, 0.8);
+    transform: rotate(15deg);
+}
+
+.search {
+    display: flex;
+    gap: 15px;
+    margin-bottom: 30px;
+    position: relative;
+}
+
+.search input {
+    flex: 1;
+    height: 55px;
+    border: none;
+    border-radius: 30px;
+    padding: 0 25px;
+    font-size: 16px;
+    outline: none;
+    background: rgba(255, 255, 255, 0.3);
+    color: inherit;
+    transition: 0.3s;
+    box-shadow: inset 0 2px 5px rgba(0,0,0,0.05);
+}
+
+.search input::placeholder {
+    color: inherit;
+    opacity: 0.7;
+}
+
+.search input:focus {
+    background: rgba(255, 255, 255, 0.6);
+    box-shadow: 0 0 15px rgba(255, 255, 255, 0.4);
+}
+
+.search button {
+    width: 55px;
+    height: 55px;
+    border: none;
+    border-radius: 50%;
+    cursor: pointer;
+    background: #fff;
+    color: #333;
+    font-size: 20px;
+    transition: 0.3s;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+}
+
+.search button:hover {
+    transform: scale(1.1);
+    background: #fbc2eb;
+    color: white;
+}
+
+/* --- Weather Info --- */
+.weather {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.weather-logo {
+    width: 140px;
+    filter: drop-shadow(0 10px 15px rgba(0,0,0,0.2));
+    animation: floatIcon 4s ease-in-out infinite;
+}
+
+.temperture {
+    font-size: 64px;
+    font-weight: 700;
+    line-height: 1;
+    margin: 10px 0;
+    text-shadow: 0 5px 15px rgba(0,0,0,0.1);
+}
+
+.city {
+    font-size: 28px;
+    font-weight: 500;
+    margin-bottom: 5px;
+}
+
+.condition {
+    font-size: 18px;
+    text-transform: capitalize;
+    opacity: 0.8;
+    font-weight: 400;
+}
+
+/* --- Details Section --- */
+.glass {
+    backdrop-filter: blur(15px);
+    background: rgba(255, 255, 255, 0.2);
+    border-radius: 20px;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    margin-top: 20px;
+    transition: 0.3s;
+}
+
+.detail {
+    display: flex;
+    justify-content: space-between;
+    padding: 25px;
+}
+
+.col {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    transition: 0.3s;
+}
+
+.col:hover {
+    transform: translateY(-3px);
+}
+
+.col img {
+    width: 45px;
+    filter: drop-shadow(0 2px 5px rgba(0,0,0,0.2));
+}
+
+.humidity,
+.wind {
+    font-size: 22px;
+    font-weight: 700;
+}
+
+/* --- Forecast Section --- */
+.forecast {
+    display: flex;
+    gap: 15px;
+    padding: 20px;
+    margin-top: 20px;
+    overflow-x: auto;
+    /* Hide scrollbar */
+    scrollbar-width: none; 
+    -ms-overflow-style: none;
+}
+.forecast::-webkit-scrollbar { 
+    display: none; 
+}
+
+.forecast div {
+    flex: 1;
+    min-width: 80px;
+    padding: 15px 10px;
+    border-radius: 20px;
+    text-align: center;
+    background: linear-gradient(135deg, rgba(255,255,255,0.4), rgba(255,255,255,0.1));
+    border: 1px solid rgba(255,255,255,0.2);
+    transition: 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    cursor: pointer;
+}
+
+.forecast div:hover {
+    transform: translateY(-10px) scale(1.05);
+    background: rgba(255,255,255,0.6);
+    box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+}
+
+.forecast div img {
+    width: 40px;
+    margin-bottom: 5px;
+}
+
+/* --- Themes --- */
+.card.light {
+    color: #333;
+}
+.card.light .mode-toggle {
+    background: rgba(0,0,0,0.05);
+    color: #333;
+}
+
+.card.dark {
+    background: rgba(0, 0, 0, 0.3);
+    color: #fff;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+.card.dark .glass {
+    background: rgba(0, 0, 0, 0.2);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+}
+.card.dark .mode-toggle {
+    background: rgba(255,255,255,0.1);
+    color: #fff;
+}
+.card.dark .search input {
+    background: rgba(0,0,0,0.2);
+    color: #fff;
+}
+.card.dark .search button {
+    background: rgba(255,255,255,0.1);
+    color: #fff;
+}
+
+/* --- Animations --- */
+@keyframes gradientShift {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+@keyframes blobFloat {
+    0% { transform: translate(0, 0) scale(1); }
+    100% { transform: translate(30px, 50px) scale(1.1); }
+}
+
+@keyframes fadeInUp {
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+
+@keyframes floatIcon {
+    0%, 100% { transform: translateY(0) rotate(0deg); }
+    50% { transform: translateY(-15px) rotate(5deg); }
+}
+
+/* --- Responsive --- */
+@media(max-width: 600px) {
+    .card {
+        width: 90%;
+        padding: 30px 20px;
+    }
+    .temperture { font-size: 48px; }
+    .forecast { gap: 10px; }
+    .forecast div { min-width: 70px; }
+}
+.card {
+    /* ... existing styles ... */
+    box-shadow: 
+        0 25px 50px -12px rgba(0,0,0,0.25),
+        0 0 0 1px rgba(255,255,255,0.08);
+    animation: 
+        fadeInUp 1s cubic-bezier(0.25,0.8,0.25,1) forwards,
+        softPulse 6s ease-in-out infinite;
+}
+
+@keyframes softPulse {
+    0%, 100% {
+        box-shadow: 
+            0 25px 50px -12px rgba(0,0,0,0.25),
+            0 0 0 1px rgba(255,255,255,0.08);
+    }
+    50% {
+        box-shadow: 
+            0 35px 70px -10px rgba(0,0,0,0.3),
+            0 0 30px 15px rgba(255, 200, 220, 0.18);
+    }
+}
+body::before {
+    /* ... existing ... */
+    animation: 
+        blobFloat 13s ease-in-out infinite alternate,
+        blobColorShift 18s ease infinite;
+}
+
+body::after {
+    animation: 
+        blobFloat 17s ease-in-out infinite alternate-reverse,
+        blobColorShift 22s ease infinite reverse;
+}
+@keyframes blobColorShift {
+    0%   { background: #84fab0; filter: hue-rotate(0deg); }
+    25%  { background: #a1c4fd; filter: hue-rotate(60deg); }
+    50%  { background: #fbc2eb; filter: hue-rotate(140deg); }
+    75%  { background: #fad0c4; filter: hue-rotate(220deg); }
+    100% { background: #84fab0; filter: hue-rotate(360deg); }
+}
+.forecast div {
+    /* ... existing ... */
+    opacity: 0;
+    transform: translateY(25px) scale(0.92);
+    animation: forecastAppear 0.9s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+    animation-delay: calc(var(--delay) * 80ms);
+}
+@keyframes forecastAppear {
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+.forecast div:hover::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: 20px;
+    background: radial-gradient(
+        circle at 30% 30%,
+        rgba(255,255,255,0.0) 0%,
+        rgba(255,255,255,0.7) 15%,
+        transparent 60%
+    );
+    opacity: 0;
+    animation: sparkleFade 1.2s ease-out forwards;
+    pointer-events: none;
+}
+
+@keyframes sparkleFade {
+    0%   { opacity: 0; transform: scale(0.5); }
+    30%  { opacity: 0.9; transform: scale(1.4); }
+    100% { opacity: 0; transform: scale(2); }
+}
+.search button {
+    /* ... existing ... */
+    position: relative;
+    overflow: hidden;
+}
+
+.search button::before {
+    content: "";
+    position: absolute;
+    top: -50%;
+    left: -100%;
+    width: 50%;
+    height: 200%;
+    background: linear-gradient(
+        120deg,
+        transparent,
+        rgba(255,255,255,0.7),
+        transparent
+    );
+    transform: skewX(-25deg);
+    animation: shimmer 2.5s infinite;
+    pointer-events: none;
+}
+@keyframes shimmer {
+    0%   { left: -100%; }
+    20%  { left: 120%; }
+    100% { left: 120%; }
+}
+.temperture {
+    /* ... existing ... */
+    display: inline-block;
+    animation: gentleBreathe 8s ease-in-out infinite;
+}
+
+@keyframes gentleBreathe {
+    0%, 100% {
+        transform: scale(1);
+        filter: brightness(1);
+    }
+    50% {
+        transform: scale(1.03);
+        filter: brightness(1.08);
+    }
+}
+.col {
+    /* ... existing ... */
+    opacity: 0;
+    transform: translateY(15px);
+    animation: slideUpDetail 0.8s ease forwards;
+    animation-delay: calc(var(--order) * 120ms);
+}
+
+/* Add this in HTML: style="--order: 1" on humidity, "--order: 2" on wind etc. */
+
+@keyframes slideUpDetail {
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Bonus: subtle scale + icon bounce on hover */
+.col:hover img {
+    animation: iconMicroBounce 0.6s ease;
+}
+@keyframes iconMicroBounce {
+    0%, 100% { transform: scale(1) translateY(0); }
+    40%  { transform: scale(1.15) translateY(-6px); }
+    60%  { transform: scale(0.95) translateY(2px); }
+}
+.card {
+    /* add these */
+    filter: 
+        drop-shadow(0 25px 50px rgba(0,0,0,0.22))
+        contrast(1.05)
+        brightness(1.02);
+}
+
+.card:hover {
+    filter: 
+        drop-shadow(0 35px 70px rgba(0,0,0,0.28))
+        contrast(1.08)
+        brightness(1.05)
+        saturate(1.15);
+    transition: filter 0.6s ease;
+}
+
+.card::after {
+    content: "";
+    position: absolute;
+    inset: -2px;
+    background: inherit;
+    border-radius: 30px;
+    filter: blur(12px);
+    opacity: 0.15;
+    mix-blend-mode: screen;
+    animation: chromaticDrift 18s ease-in-out infinite;
+    pointer-events: none;
+}
+
+@keyframes chromaticDrift {
+    0%   { transform: translate(0,0) skew(0deg); }
+    25%  { transform: translate(2px,1px) skew(0.5deg); }
+    50%  { transform: translate(-1px,2px) skew(-0.4deg); }
+    75%  { transform: translate(1px,-1px) skew(0.3deg); }
+    100% { transform: translate(0,0) skew(0deg); }
+}
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap');
